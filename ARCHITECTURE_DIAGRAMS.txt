@@ -1,0 +1,301 @@
+================================================================================
+                    SYSTEM ARCHITECTURE DIAGRAM
+================================================================================
+
+
+                        ┌─────────────────────────┐
+                        │   YOUR REQUIREMENTS     │
+                        │  - Gate set (paper)     │
+                        │  - Target operation     │
+                        │  - System size          │
+                        └────────────┬────────────┘
+                                     │
+                                     ▼
+                    ┌────────────────────────────────┐
+                    │     gate_config.py             │
+                    │  - Custom gates                │
+                    │  - Configuration presets       │
+                    │  - Target operations           │
+                    └────────────┬───────────────────┘
+                                 │
+                                 ▼
+        ┌────────────────────────────────────────────────────┐
+        │   hybrid_quantum_gate_discovery.py (CORE ENGINE)   │
+        │                                                     │
+        │  ┌──────────────────────────────────────────────┐ │
+        │  │         QUANTUM OPERATORS                    │ │
+        │  │  • Bosonic (a, a†, n)                       │ │
+        │  │  • Qubit (Rx, Ry, Rz, H)                    │ │
+        │  │  • Hybrid (CD, CR, CΠ)                      │ │
+        │  └──────────────────┬───────────────────────────┘ │
+        │                     │                             │
+        │                     ▼                             │
+        │  ┌──────────────────────────────────────────────┐ │
+        │  │         GATE SET BUILDER                     │ │
+        │  │  HybridGateSet(n_qubits, n_modes, n_max)   │ │
+        │  │  → Constructs full gate library             │ │
+        │  │  → Embeds gates in Hilbert space           │ │
+        │  └──────────────────┬───────────────────────────┘ │
+        │                     │                             │
+        │                     ▼                             │
+        │  ┌──────────────────────────────────────────────┐ │
+        │  │         RL ENVIRONMENT                       │ │
+        │  │  QuantumGateSearchEnv                       │ │
+        │  │  • State: current unitary                   │ │
+        │  │  • Action: apply gate                       │ │
+        │  │  • Reward: fidelity to target              │ │
+        │  └──────────┬───────────────┬───────────────────┘ │
+        │             │               │                     │
+        └─────────────┼───────────────┼─────────────────────┘
+                      │               │
+          ┌───────────┘               └───────────┐
+          │                                       │
+          ▼                                       ▼
+┌─────────────────────┐                ┌─────────────────────┐
+│  NEURAL NETWORKS    │                │ GENETIC ALGORITHM   │
+│                     │                │                     │
+│  TransformerPolicy  │                │  • Population       │
+│  • Attention layers │                │  • Crossover        │
+│  • Actor-Critic     │                │  • Mutation         │
+│                     │                │  • Selection        │
+│  GatedRecurrent     │                │                     │
+│  • GRU cells        │                │                     │
+│  • Sequential       │                │                     │
+└──────────┬──────────┘                └──────────┬──────────┘
+           │                                      │
+           ▼                                      ▼
+    ┌─────────────┐                      ┌─────────────┐
+    │ PPO Trainer │                      │  Evolution  │
+    │  • Collect  │                      │  Loop       │
+    │  • Update   │                      │             │
+    └──────┬──────┘                      └──────┬──────┘
+           │                                    │
+           └────────────────┬───────────────────┘
+                            │
+                            ▼
+                ┌───────────────────────┐
+                │  DISCOVERED SEQUENCES │
+                │  • High fidelity      │
+                │  • Gate lists         │
+                │  • Metrics            │
+                └───────────┬───────────┘
+                            │
+                ┌───────────┴───────────┐
+                │                       │
+                ▼                       ▼
+        ┌───────────────┐      ┌───────────────┐
+        │  JSON Results │      │ Visualizations│
+        │  • Sequences  │      │ • Training    │
+        │  • Fidelities │      │ • Gates       │
+        │  • Metadata   │      │ • Landscape   │
+        └───────────────┘      └───────────────┘
+
+
+================================================================================
+                        DATA FLOW DIAGRAM
+================================================================================
+
+
+USER INPUT                    PROCESSING                    OUTPUT
+──────────                    ──────────                    ──────
+
+Gate Set     ─────────┐
+              ┌───────┼──→  Build Gate Library  ──┐
+Target       ─┤       │                            │
+              │       └──→  Create Environment  ──┤
+Parameters   ─┘                                    ├──→  State Space
+                                                   │    (Unitary matrices)
+                                                   │
+                                                   ▼
+                                           ┌───────────────┐
+                                           │   Training    │
+                                           │   Loop        │
+                                           │               │
+                                           │  Episode 1    │
+                                           │  Episode 2    │
+                                           │     ...       │
+                                           │  Episode N    │
+                                           └───────┬───────┘
+                                                   │
+                                                   ▼
+                                           ┌───────────────┐
+                                           │  Evaluation   │
+                                           │               │
+                                           │  Fidelity > X?│
+                                           └───────┬───────┘
+                                                   │
+                                                   ▼
+                                           ┌───────────────┐
+                                           │   Best        │
+                                           │   Sequences   │
+                                           └───────┬───────┘
+                                                   │
+                              ┌────────────────────┼────────────────────┐
+                              │                    │                    │
+                              ▼                    ▼                    ▼
+                        Saved Model          JSON Results        Visualizations
+
+
+================================================================================
+                     MODULE DEPENDENCY GRAPH
+================================================================================
+
+
+       test_system.py ────────────┐
+       examples.py ────────────┐  │
+       visualize_gates.py ─────┤  │
+       custom_research_       │  │  │
+         _template.py ─────────┤  │  │
+       quickstart.py ──────────┤  │  │
+                               │  │  │
+                               ▼  ▼  ▼
+                    ┌──────────────────────────┐
+                    │ hybrid_quantum_gate_    │
+                    │   discovery.py          │◀──── Core Engine
+                    └───────────┬──────────────┘
+                                │
+                                │ imports
+                                │
+                                ▼
+                    ┌──────────────────────────┐
+                    │   gate_config.py        │◀──── Configuration
+                    └───────────┬──────────────┘
+                                │
+                                │ uses
+                                │
+                                ▼
+                    ┌──────────────────────────┐
+                    │   External Libraries     │
+                    │  • numpy                 │
+                    │  • scipy                 │
+                    │  • torch                 │
+                    │  • matplotlib            │
+                    └──────────────────────────┘
+
+
+================================================================================
+                        EXECUTION FLOW
+================================================================================
+
+
+START
+  │
+  ├──→ [1] Load gate_config
+  │         ├─ Custom gates
+  │         ├─ Presets
+  │         └─ Targets
+  │
+  ├──→ [2] Build HybridGateSet
+  │         ├─ Create quantum operators
+  │         ├─ Build gate matrices
+  │         └─ Embed in Hilbert space
+  │
+  ├──→ [3] Define target operation
+  │         └─ Verify unitarity
+  │
+  ├──→ [4] Create environment
+  │         ├─ State representation
+  │         ├─ Action space
+  │         └─ Reward function
+  │
+  ├──→ [5] Initialize policy
+  │         ├─ Neural network
+  │         └─ Optimizer
+  │
+  ├──→ [6] Training loop
+  │         ├─ Collect trajectories
+  │         ├─ Compute returns
+  │         ├─ Update policy
+  │         └─ Track best sequences
+  │
+  ├──→ [7] Evaluation
+  │         ├─ Test sequences
+  │         └─ Measure fidelity
+  │
+  ├──→ [8] Save results
+  │         ├─ Model weights
+  │         ├─ JSON data
+  │         └─ Visualizations
+  │
+  └──→ END
+
+
+================================================================================
+                    STATE MACHINE DIAGRAM
+================================================================================
+
+
+                    ┌─────────────┐
+                    │   Initial   │
+                    │   State     │
+                    │   U = I     │
+                    └──────┬──────┘
+                           │
+                           ▼
+                    ┌─────────────┐
+              ┌────▶│   Select    │
+              │     │   Gate      │
+              │     └──────┬──────┘
+              │            │
+              │            ▼
+              │     ┌─────────────┐
+              │     │   Apply     │
+              │     │   Gate      │
+              │     │   U ← G·U   │
+              │     └──────┬──────┘
+              │            │
+              │            ▼
+              │     ┌─────────────┐
+              │     │  Increment  │
+              │     │   Depth     │
+              │     └──────┬──────┘
+              │            │
+              │            ▼
+              │     ┌─────────────┐
+              │     │   Check     │
+              │     │   Depth     │
+              │     └──────┬──────┘
+              │            │
+              │      ┌─────┴──────┐
+              │      │            │
+              │   Depth <      Depth ≥
+              │   max_depth    max_depth
+              │      │            │
+              └──────┘            ▼
+                           ┌─────────────┐
+                           │  Evaluate   │
+                           │  Fidelity   │
+                           └──────┬──────┘
+                                  │
+                                  ▼
+                           ┌─────────────┐
+                           │   Return    │
+                           │   Reward    │
+                           └─────────────┘
+
+
+================================================================================
+                  ALGORITHM COMPARISON
+================================================================================
+
+Reinforcement Learning (PPO)    vs    Genetic Algorithm
+────────────────────────────          ─────────────────
+
+Pros:                                 Pros:
+• Learns from experience              • No gradients needed
+• Adapts policy over time             • Parallel evaluation
+• Good exploration                    • Robust to noise
+• Handles large action spaces         • Simple to implement
+
+Cons:                                 Cons:
+• Requires many episodes              • No learning between runs
+• Can get stuck in local optima       • Population size matters
+• Sensitive to hyperparameters        • Slower convergence
+
+Best for:                             Best for:
+• Complex, high-dimensional           • Quick optimization
+• Long-term dependencies              • Known good solutions exist
+• Learning general strategy           • Limited computational budget
+
+
+================================================================================

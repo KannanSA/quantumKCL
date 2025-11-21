@@ -1,0 +1,315 @@
+HYBRID QUANTUM GATE DISCOVERY SYSTEM
+====================================
+
+COMPLETE FILE INDEX
+-------------------
+
+CORE SYSTEM FILES:
+  📄 hybrid_quantum_gate_discovery.py  - Main ML discovery system with RL & GA
+  📄 gate_config.py                    - Configuration presets and custom gates
+  📄 requirements.txt                  - Python package dependencies
+
+EXECUTABLE SCRIPTS:
+  ▶️ quickstart.py                     - Interactive menu for quick access
+  ▶️ examples.py                       - 4 different usage examples
+  ▶️ test_system.py                    - Complete test suite
+  ▶️ visualize_gates.py                - Generate visualizations
+
+DOCUMENTATION:
+  📖 USAGE_GUIDE.md                    - Comprehensive usage documentation
+  📖 PROJECT_SUMMARY.txt               - Quick reference guide
+  📖 FILE_INDEX.txt                    - This file
+
+GENERATED OUTPUT (after running):
+  💾 hybrid_gate_policy.pth            - Trained neural network
+  💾 gate_discovery_results.json       - Discovered sequences + metadata
+  📊 training_curves.png               - Training progress plots
+  📊 gate_library_composition.png      - Gate library breakdown
+  📊 gate_matrices.png                 - Gate matrix visualizations
+  📊 fidelity_landscape.png            - Fidelity parameter sweep
+  📊 hilbert_space_comparison.png      - System configuration comparison
+
+
+QUICK COMMAND REFERENCE
+------------------------
+
+Installation:
+  $ pip install -r requirements.txt
+
+Testing:
+  $ python test_system.py
+
+Quick Start Menu:
+  $ python quickstart.py
+
+Run Specific Example:
+  $ python examples.py 1               # Simple RL training
+  $ python examples.py 2               # Custom target with GA
+  $ python examples.py 3               # Compare RL vs GA
+  $ python examples.py 4               # Exhaustive search
+
+Full Discovery:
+  $ python hybrid_quantum_gate_discovery.py
+
+Generate Visualizations:
+  $ python visualize_gates.py          # All visualizations
+  $ python visualize_gates.py library  # Just gate library
+  $ python visualize_gates.py matrices # Just gate matrices
+
+View Configurations:
+  $ python gate_config.py
+
+
+FILE DESCRIPTIONS
+-----------------
+
+hybrid_quantum_gate_discovery.py (Main System)
+  - Quantum operators (bosonic, qubit, hybrid)
+  - Gate set builder (HybridGateSet class)
+  - RL environment (QuantumGateSearchEnv)
+  - Neural network policies (Transformer, GRU)
+  - Training algorithms (PPO, GA)
+  - Discovery functions
+  - Visualization tools
+  Lines: ~850 | Size: ~30KB
+
+gate_config.py (Configuration)
+  - Custom gate definitions (CUZ, ECD, SNAP, etc.)
+  - Predefined target operations
+  - Configuration presets
+  - Training hyperparameters
+  - Utility functions
+  Lines: ~380 | Size: ~15KB
+
+examples.py (Usage Examples)
+  - Simple RL training example
+  - Custom target with GA
+  - RL vs GA comparison
+  - Exhaustive search demo
+  - Interactive menu
+  Lines: ~220 | Size: ~8KB
+
+test_system.py (Test Suite)
+  - Import tests
+  - Basic functionality tests
+  - Gate composition tests
+  - Training step tests
+  - GA tests
+  Lines: ~190 | Size: ~7KB
+
+visualize_gates.py (Visualization)
+  - Gate library composition
+  - Gate matrix heatmaps
+  - Fidelity landscapes
+  - Hilbert space comparison
+  Lines: ~280 | Size: ~10KB
+
+quickstart.py (Interactive Menu)
+  - User-friendly interface
+  - Quick access to all features
+  Lines: ~50 | Size: ~2KB
+
+
+TYPICAL WORKFLOW
+----------------
+
+1. First Time Setup:
+   $ pip install -r requirements.txt
+   $ python test_system.py
+
+2. Explore Examples:
+   $ python quickstart.py
+   [Select option 2 for simple example]
+
+3. Customize for Your Research:
+   - Edit gate_config.py to add your gates
+   - Define your target operation
+   - Run discovery:
+     $ python hybrid_quantum_gate_discovery.py
+
+4. Analyze Results:
+   - Check gate_discovery_results.json
+   - View training_curves.png
+   - Run visualizations:
+     $ python visualize_gates.py
+
+
+SYSTEM ARCHITECTURE
+-------------------
+
+┌─────────────────────────────────────────────────────────────┐
+│                    GATE CONFIGURATION                        │
+│  (gate_config.py: Custom gates, targets, presets)          │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+                         ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  CORE DISCOVERY SYSTEM                       │
+│  (hybrid_quantum_gate_discovery.py)                         │
+│                                                              │
+│  ┌─────────────┐  ┌─────────────┐  ┌──────────────┐       │
+│  │  Gate Set   │  │ Environment │  │   Policies   │       │
+│  │  Builder    │→ │   (RL)      │→ │ Transformer/ │       │
+│  │             │  │             │  │     GRU      │       │
+│  └─────────────┘  └─────────────┘  └──────┬───────┘       │
+│                                             │               │
+│  ┌─────────────┐  ┌─────────────┐         │               │
+│  │  Genetic    │  │  Exhaustive │         │               │
+│  │  Algorithm  │  │   Search    │         │               │
+│  └──────┬──────┘  └──────┬──────┘         │               │
+│         │                │                 │               │
+│         └────────────────┴─────────────────┘               │
+│                          │                                 │
+│                          ▼                                 │
+│              ┌───────────────────────┐                     │
+│              │  Discovered Sequences │                     │
+│              └───────────────────────┘                     │
+└─────────────────────────────────────────────────────────────┘
+                         │
+                         ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    OUTPUT & ANALYSIS                         │
+│  (Results JSON, Training curves, Visualizations)            │
+└─────────────────────────────────────────────────────────────┘
+
+
+CUSTOMIZATION POINTS
+--------------------
+
+Add Custom Gates:
+  → Edit gate_config.py → CustomGateLibrary class
+  → Implement your gate as a method
+  → Gate set will auto-include it
+
+Define New Targets:
+  → Edit gate_config.py → TargetOperations class
+  → Add method returning target unitary matrix
+
+Adjust Training:
+  → Edit gate_config.py → TrainingConfig class
+  → Modify learning rates, hidden dimensions, etc.
+
+Change System Dimensions:
+  → When creating HybridGateSet:
+    gate_set = HybridGateSet(n_qubits=?, n_modes=?, n_max=?)
+
+
+PERFORMANCE TIPS
+----------------
+
+For Faster Training:
+  • Reduce n_max (smaller Fock space)
+  • Use fewer gates in library
+  • Decrease max_depth
+  • Lower hidden_dim in neural network
+
+For Better Results:
+  • Increase max_depth
+  • Train longer (more episodes/generations)
+  • Use larger hidden_dim
+  • Add more relevant gates to library
+
+For Large Systems:
+  • Use GPU (modify code for CUDA)
+  • Batch parallel environments
+  • Use gradient checkpointing
+
+
+TROUBLESHOOTING
+---------------
+
+Import Errors:
+  → Run: pip install -r requirements.txt
+  → Check Python version ≥ 3.8
+
+Low Fidelity:
+  → Increase max_depth
+  → Train longer
+  → Verify target is achievable with gate set
+
+Memory Issues:
+  → Reduce n_max
+  → Reduce number of modes/qubits
+  → Use smaller gate library
+
+Slow Training:
+  → Reduce system size
+  → Use smaller neural network
+  → Try GA instead of RL
+
+
+EXTENSION IDEAS
+---------------
+
+1. Multi-objective optimization
+   - Optimize for fidelity AND gate count
+   - Add noise-awareness
+
+2. Hardware-specific constraints
+   - Gate availability restrictions
+   - Time/resource costs per gate
+
+3. Parallel discovery
+   - Multiple targets simultaneously
+   - Distributed training
+
+4. Curriculum learning
+   - Start with simple targets
+   - Gradually increase difficulty
+
+5. Transfer learning
+   - Pre-train on common gates
+   - Fine-tune for specific targets
+
+
+CITATION
+--------
+
+If using this system in research, please cite:
+
+  Kannan, S.A.R. (2025). ML-based Discovery of Quantum Gate 
+  Combinations for Hybrid Oscillator-Qubit Systems. 
+  King's College London.
+
+Based on framework from:
+  arXiv:2409.03747 (2024) - Hybrid Oscillator-Qubit 
+  Quantum Processors
+
+
+SUPPORT
+-------
+
+Questions or Issues:
+  • Review USAGE_GUIDE.md
+  • Check PROJECT_SUMMARY.txt
+  • Run test_system.py to verify setup
+
+
+VERSION HISTORY
+---------------
+
+v1.0.0 (November 2025)
+  - Initial release
+  - PPO with Transformer/GRU policies
+  - Genetic algorithm implementation
+  - Comprehensive gate library
+  - Visualization suite
+
+
+LICENSE
+-------
+
+MIT License
+
+
+AUTHOR
+------
+
+Kannan SAR
+King's College London
+2025
+
+================================================================================
+For detailed usage instructions, see USAGE_GUIDE.md
+For quick reference, see PROJECT_SUMMARY.txt
+================================================================================
